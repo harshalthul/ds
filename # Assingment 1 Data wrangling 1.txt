@@ -1,0 +1,33 @@
+# Assingment 1: Data wrangling 1
+### Import libraries
+import pandas as pd
+import numpy as np
+### Load dataset
+url = "https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv"
+df = pd.read_csv(url)
+
+df
+df.shape
+df.size
+df.columns
+df.info()
+df.describe()
+### Check for missing values
+df.isnull().sum()
+df['Cabin'] = df['Cabin'].fillna("Unknown")
+df['Age'] = df['Age'].interpolate()
+df.isnull().sum()
+df.dtypes
+df['Age'] = df['Age'].astype('int64')
+
+df.dtypes
+encoded = pd.get_dummies(df['Embarked'], prefix="Embarked")
+
+encoded.head()
+df = pd.concat([df, encoded], axis=1)
+df.drop('Embarked', axis=1, inplace=True)
+#df = df.drop('Embarked', axis=1)  # alternative
+df['Fare_norm'] = (df['Fare'] - df['Fare'].min()) / (df['Fare'].max() - df['Fare'].min())
+df = df.loc[:, ~df.columns.duplicated()]
+df.head()
+df.to_csv("titanic_cleaned.csv", index=False)

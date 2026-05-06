@@ -1,0 +1,69 @@
+# Assignment 8: Data Visualization 1 
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+
+
+df = sns.load_dataset('titanic')
+
+print("First 5 rows:")
+print(df)
+
+
+
+df.info()
+
+
+
+print(df.describe())
+
+
+
+
+print(df.isnull().sum())
+
+
+
+
+
+plt.hist(df['fare'], bins=20)
+plt.xlabel("Fare")
+plt.ylabel("Frequency")
+plt.title("Distribution of Fare")
+plt.show()
+
+
+
+
+sns.histplot(df['fare'], bins=20, kde=True)
+plt.title("Fare Distribution (Seaborn)")
+plt.show()
+
+
+
+sns.countplot(x='sex', hue='survived', data=df)
+plt.title("Survival Count by Gender")
+plt.show()
+
+
+
+sns.countplot(x='pclass', hue='survived', data=df)
+plt.title("Survival by Class")
+plt.show()
+
+
+
+sns.histplot(df['age'], bins=20, kde=True)
+plt.title("Age Distribution")
+plt.show()
+
+
+
+sns.pairplot(df, hue='survived')
+plt.show()
+
+
+
+sns.jointplot(x='age', y='fare', data=df, hue='survived')
+plt.show()

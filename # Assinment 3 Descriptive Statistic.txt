@@ -1,0 +1,30 @@
+# Assinment 3: Descriptive Statistics - Measures of Central Tendency and variability
+import pandas as pd
+import numpy as np
+col_names = ['Sepal_Length','Sepal_Width','Petal_Length','Petal_Width','Species']
+
+df = pd.read_csv("https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data", names=col_names)
+df.head()
+df
+df.shape
+df.size
+df.columns
+df.dtypes
+df.info()
+df.describe()
+df['Species'].unique()
+df.groupby('Species').mean()
+df.groupby('Species').agg(['mean','median','min','max','std'])
+setosa = df[df['Species'] == 'Iris-setosa']
+versicolor = df[df['Species'] == 'Iris-versicolor']
+virginica = df[df['Species'] == 'Iris-virginica']
+setosa_list = setosa['Sepal_Length'].tolist()
+versicolor_list = versicolor['Sepal_Length'].tolist()
+virginica_list = virginica['Sepal_Length'].tolist()
+print(setosa_list[:5])
+print(versicolor_list[:5])
+print(virginica_list[:5])
+setosa.describe()
+versicolor.describe()
+virginica.describe()
+df.to_csv("iris_dataset.csv", index=False)

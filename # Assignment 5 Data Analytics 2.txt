@@ -1,0 +1,155 @@
+# Assignment 5: Data Analytics 2
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix
+
+
+
+
+df = pd.read_csv("Social_Network_Ads.csv")
+print(df)
+
+
+
+print("\nShape:", df.shape)
+
+
+print("\nSize:", df.size)
+
+
+
+print("\nColumns:", df.columns)
+
+
+df.info()
+
+
+print(df.describe())
+
+
+X = df[['Age', 'EstimatedSalary']]
+y = df['Purchased']
+
+
+X
+
+
+y
+
+
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42
+)
+
+
+
+
+print("\nTrain shape:", X_train.shape)
+
+
+
+print("Test shape:", X_test.shape)
+
+
+
+y_test.shape
+
+
+
+
+from sklearn.preprocessing import StandardScaler
+
+sc = StandardScaler()
+
+X_train = sc.fit_transform(X_train)
+X_test = sc.transform(X_test)
+
+
+
+
+
+
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+print("\nModel trained successfully")
+
+
+
+
+
+
+y_pred = model.predict(X_test)
+
+print("\nPredicted values:")
+print(y_pred)
+
+
+
+
+
+cm = confusion_matrix(y_test, y_pred)
+
+print("\nConfusion Matrix:")
+print(cm)
+
+
+
+
+
+TP = cm[0,0]
+TN = cm[1,1]
+FP = cm[0,1]
+FN = cm[1,0]
+
+
+
+print("\nTP:", TP)
+
+
+
+print("TN:", TN)
+
+
+
+print("FP:", FP)
+
+
+
+print("FN:", FN)
+
+
+
+accuracy = (TP + TN) / (TP + TN + FP + FN)
+precision = TP / (TP + FP)
+recall = TP / (TP + FN)
+error_rate = (FP + FN) / (TP + TN + FP + FN)
+
+
+
+
+print("\nAccuracy:", accuracy)
+
+
+
+print("Precision:", precision)
+
+
+
+print("Recall:", recall)
+
+
+
+print("Error Rate:", error_rate)
+
+
+
+result = pd.DataFrame({'Actual': y_test.values, 'Predicted': y_pred})
+result.to_csv("logistic_results.csv", index=False)
+
+print("\nResults saved successfully!")

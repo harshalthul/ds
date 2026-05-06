@@ -1,0 +1,69 @@
+# Assignment 2: Data wrangling 2
+import pandas as pd
+import numpy as np
+data = {
+    'math_score': [71,63,71,77,63,64,66,50,60,64,63,66,60,72,60,69,72,90,70,68,74,59,62,65,67,73,61,58,76,80],
+    'reading_score': [78,86,92,95,81,92,75,100,90,89,81,95,88,80,76,83,80,95,89,82,85,70,78,84,87,90,76,72,88,91],
+    'writing_score': [65,71,64,68,70,np.nan,67,68,61,72,62,77,73,69,np.nan,69,20,66,73,75,68,55,60,66,70,72,63,58,74,78],
+    'placement_score': [99,100,76,84,76,89,93,200,87,80,95,90,91,98,82,np.nan,75,85,90,88,92,70,78,84,86,91,79,74,89,94],
+    'club_join_date': [2018,np.nan,2021,2021,2021,2020,2019,2015,2021,2019,2021,2020,2020,2021,2020,2019,2021,2002,2020,2018,2021,2017,2019,2020,2021,2020,2018,2016,2021,2022],
+    'placement_offer_count': [1,np.nan,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+}
+
+df = pd.DataFrame(data)
+df
+df.shape
+df.columns
+df.info()
+df.describe()
+df.isnull().sum()
+df.isnull()
+df['math_score'] = df['math_score'].interpolate()
+df['placement_score'] = df['placement_score'].bfill()
+df.isnull().sum()
+df['placement_offer_count'] = df['placement_offer_count'].fillna(1)
+df['club_join_date'] = df['club_join_date'].replace(np.nan, 2019)
+df['writing_score'] = df['writing_score'].interpolate()
+df.isnull().sum()
+df.dtypes
+
+df['math_score'] = df['math_score'].astype('int64')
+df['reading_score'] = df['reading_score'].astype('int64')
+df['writing_score'] = df['writing_score'].astype('int64')
+df['placement_score'] = df['placement_score'].astype('int64')
+df['club_join_date'] = df['club_join_date'].astype('int64')
+df['placement_offer_count'] = df['placement_offer_count'].astype('int64')
+
+df.dtypes
+columns = ['math_score','reading_score','writing_score','placement_score']
+df.boxplot(columns)
+
+np.where(df['math_score'] < 60)
+np.where(df['math_score'] > 80)
+np.where(df['reading_score'] < 75)
+np.where(df['reading_score'] > 95)
+np.where(df['writing_score'] < 60)
+
+np.where(df['writing_score'] > 80)
+np.where(df['placement_score'] < 75)
+np.where(df['placement_score'] > 100)
+new_df = df[
+    (df.math_score >= 60) & (df.math_score <= 80) &
+    (df.reading_score >= 75) & (df.reading_score <= 95) &
+    (df.writing_score >= 60) & (df.writing_score <= 80) &
+    (df.placement_score >= 75) & (df.placement_score <= 100)
+].copy()
+
+new_df
+new_df.shape
+new_df[(new_df['math_score'] < 60) | (new_df['math_score'] > 80)]
+new_df[(new_df['reading_score'] < 75) | (new_df['reading_score'] > 95)]
+new_df[(new_df['writing_score'] < 60) | (new_df['writing_score'] > 80)]
+#new_df['math_score_norm'] = (new_df['math_score'] - new_df['math_score'].min()) / (new_df['math_score'].max() - new_df['math_score'].min())
+
+cols = ['math_score','reading_score','writing_score','placement_score']
+
+for col in cols:
+    new_df[col + '_norm'] = (new_df[col] - new_df[col].min()) / (new_df[col].max() - new_df[col].min())
+new_df
+df.to_csv("academic_performance.csv", index=False)

@@ -1,0 +1,76 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+
+
+df = sns.load_dataset('iris')
+
+print("First 5 rows:")
+print(df.head())
+
+
+
+print("\nShape:", df.shape)
+print("\nSize:", df.size)
+print("\nColumns:", df.columns)
+print("\nData Types:\n", df.dtypes)
+
+df.info()
+print(df.describe())
+
+
+
+
+df.hist(figsize=(10,8))
+plt.suptitle("Histogram of Iris Features")
+plt.show()
+
+
+
+for col in df.columns[:-1]:
+    sns.histplot(df[col], kde=True)
+    plt.title(f"{col} Distribution")
+    plt.show()
+
+
+
+sns.boxplot(data=df)
+plt.title("Boxplot of Iris Features")
+plt.show()
+
+
+
+
+
+sns.pairplot(df, hue='species')
+plt.show()
+
+
+
+
+
+corr = df.corr(numeric_only=True)
+
+sns.heatmap(corr, annot=True, cmap='coolwarm')
+plt.title("Correlation Heatmap")
+plt.show()
+
+
+
+
+import numpy as np
+
+print("\nOutlier Detection using IQR method:\n")
+
+for col in df.columns[:-1]:
+    Q1 = df[col].quantile(0.25)
+    Q3 = df[col].quantile(0.75)
+    IQR = Q3 - Q1
+
+    lower_bound = Q1 - 1.5 * IQR
+    upper_bound = Q3 + 1.5 * IQR
+
+    outliers = df[(df[col] < lower_bound) | (df[col] > upper_bound)]
+
+    print(f"{col}: {len(outliers)} outliers")
